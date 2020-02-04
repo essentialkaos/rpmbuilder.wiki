@@ -1,6 +1,8 @@
 If you have a big bunch of default options, you can define them all in the preferences file. Create a new file in your home directory and name it `.rpmbuilder`.
 
-Add options supported by `rpmbuilder` to this file. Use a colon (`:`) as a separator. Simple example:
+Add options supported by `rpmbuilder` to this file. Use a colon (`:`) as a separator for option name and value. 
+
+Example:
 
 ```yaml
 # File with build nodes
