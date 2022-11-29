@@ -10,7 +10,7 @@ $ rpmbuild -ba newpackage.spec --with gnutls --without openssl
 
 To use this feature in a spec file, add this to the beginning of the file:
 
-```bash
+```spec
 # add --with gnutls option, i.e. disable gnutls by default
 %bcond_with gnutls
 # add --without openssl option, i.e. enable openssl by default
@@ -23,7 +23,7 @@ If you want to change whether or not an option is enabled by default, only chang
 
 To define `BuildRequires` depending on the command-line switch, you can use the `%{with foo}` macro:
 
-```specfile
+```spec
 %if %{with gnutls}
 BuildRequires:  gnutls-devel
 %endif
@@ -34,7 +34,7 @@ BuildRequires:  openssl-devel
 
 Alternatively, you can test the presence (_or lack thereof_) of `%with_foo` macros which is nicer in other situations, e.g.:
 
-```specfile
+```spec
 %configure \
    %{?with_static:--enable-static} \
    %{!?with_static:--disable-static}
@@ -46,7 +46,7 @@ Always test for the `with`-condition, not the `without`-counterpart!
 
 To pass options to configure or other scripts that understand a `--with-foo` or `--without-foo` parameter, you can use the `%{?_with_foo}` macro:
 
-```specfile
+```spec
 %configure \
         %{?_with_gnutls} \
         %{?_with_openssl}
